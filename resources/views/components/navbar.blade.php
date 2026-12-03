@@ -1,3 +1,4 @@
+
 <nav class="navbar">
 
     <a href="{{ url('/') }}" class="brand">
@@ -5,21 +6,29 @@
     </a>
 
     <div>
+        @auth
+            <a
+                href="{{ route('students.index') }}"
+                class="{{ request()->routeIs('students.*') ? 'active' : '' }}"
+            >
+                Students
+            </a>
 
-        <a
-            href="{{ route('students.index') }}"
-            class="{{ request()->routeIs('students.*') ? 'active' : '' }}"
-        >
-            Students
-        </a>
+            <a
+                href="{{ route('courses.index') }}"
+                class="{{ request()->routeIs('courses.*') ? 'active' : '' }}"
+            >
+                Courses
+            </a>
 
-        <a
-            href="{{ route('courses.index') }}"
-            class="{{ request()->routeIs('courses.*') ? 'active' : '' }}"
-        >
-            Courses
-        </a>
-
+            <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                @csrf
+                <button type="submit">Logout</button>
+            </form>
+        @else
+            <a href="{{ route('login') }}">Login</a>
+            <a href="{{ route('register') }}">Register</a>
+        @endauth
     </div>
 
 </nav>
