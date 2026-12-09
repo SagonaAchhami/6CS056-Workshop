@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Student;
@@ -10,9 +9,9 @@ class StudentController extends Controller
 {
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
-        ]);
+        // Return only the student view.
+        // Student data will be loaded using Fetch API.
+        return view('student.list');
     }
 
     public function create()
@@ -63,6 +62,50 @@ class StudentController extends Controller
         return redirect()
             ->route('students.index')
             ->with('success', 'Student deleted successfully!');
+    }
+
+    // Workshop 5: Student search and pagination
+    public function data(Request $request)
+    {
+        // Get search term.
+        $search = $request->input('search', '');
+
+        // Get requested page.
+        $page = max(1, (int) $request->input('page', 1));
+
+        // Number of students per page.
+        $pageSize = 5;
+
+        // Create student query.
+        $query = Student::query();
+
+        // Apply search condition.
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        // Get total number of students.
+        $totalStudents = $query->count();
+
+        // Calculate last page.
+        $lastPage = max(1, (int) ceil($totalStudents / $pageSize));
+
+        // Keep requested page within valid range.
+        $page = min($page, $lastPage);
+
+        // Get students for current page.
+        $students = $query
+            ->latest()
+            ->skip(($page - 1) * $pageSize)
+            ->take($pageSize)
+            ->get();
+
+        // Return JSON response.
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+        ]);
     }
 
     private function rules(?Student $student = null): array

@@ -19,6 +19,27 @@ class CourseController extends Controller
         ]);
     }
 
+    // Workshop 5: Search courses
+    public function search(Request $request)
+    {
+        $search = $request->input('search', '');
+
+        // Admins can search all courses.
+        // Normal users can search only their own courses.
+        $query = $request->user()->role === "admin"
+            ? Course::query()
+            : $request->user()->courses();
+
+        // Search by course name.
+        $courses = $query
+            ->where('name', 'like', '%' . $search . '%')
+            ->latest()
+            ->get();
+
+        // Return matching courses as JSON.
+        return response()->json($courses);
+    }
+
     public function create()
     {
         return view('course.create');
@@ -36,47 +57,46 @@ class CourseController extends Controller
     }
 
     public function show(Course $course)
-{
-    Gate::authorize('manage-course', $course);
+    {
+        Gate::authorize('manage-course', $course);
 
-    return view('course.detail', [
-        'course' => $course,
-    ]);
-}
+        return view('course.detail', [
+            'course' => $course,
+        ]);
+    }
 
     public function edit(Course $course)
-{
-    Gate::authorize('manage-course', $course);
+    {
+        Gate::authorize('manage-course', $course);
 
-    return view('course.edit', [
-        'course' => $course,
-    ]);
-}
-    
+        return view('course.edit', [
+            'course' => $course,
+        ]);
+    }
 
     public function update(Request $request, Course $course)
-{
-    Gate::authorize('manage-course', $course);
+    {
+        Gate::authorize('manage-course', $course);
 
-    $course->update(
-        $request->validate($this->rules())
-    );
+        $course->update(
+            $request->validate($this->rules())
+        );
 
-    return redirect()
-        ->route('courses.show', $course)
-        ->with('success', 'Course updated successfully!');
-}
+        return redirect()
+            ->route('courses.show', $course)
+            ->with('success', 'Course updated successfully!');
+    }
 
-   public function destroy(Course $course)
-{
-    Gate::authorize('manage-course', $course);
+    public function destroy(Course $course)
+    {
+        Gate::authorize('manage-course', $course);
 
-    $course->delete();
+        $course->delete();
 
-    return redirect()
-        ->route('courses.index')
-        ->with('success', 'Course deleted successfully!');
-}
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course deleted successfully!');
+    }
 
     private function rules(): array
     {
