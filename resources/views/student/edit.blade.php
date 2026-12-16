@@ -13,7 +13,7 @@
                 @csrf
                 @method('PUT')
 
-                @include('students.form', ['student' => $student])
+                <x-students.form :student="$student" />
 
                 <div class="flex flex-wrap gap-3 mt-6">
 

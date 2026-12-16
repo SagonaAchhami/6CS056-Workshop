@@ -12,7 +12,7 @@
             <form action="{{ route('students.store') }}" method="POST">
                 @csrf
 
-                @include('students.form', ['student' => new \App\Models\Student()])
+                <x-students.form :student="new \App\Models\Student()" />
 
                 <div class="flex flex-wrap gap-3 mt-6">
 
