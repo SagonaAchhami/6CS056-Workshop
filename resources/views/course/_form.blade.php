@@ -1,10 +1,9 @@
-@php
-    $course = $course ?? new \App\Models\Course(['is_active' => true]);
-@endphp
+
+@props(['course'])
 
 <x-form-input
     name="name"
-    label="Name"
+    label="Course Name"
     :value="$course->name"
 />
 
@@ -18,7 +17,6 @@
     name="duration"
     label="Duration (weeks)"
     type="number"
-    min="1"
     :value="$course->duration"
 />
 
@@ -26,48 +24,59 @@
     name="fee"
     label="Fee"
     type="number"
-    step="0.01"
-    min="0"
     :value="$course->fee"
 />
 
-<div class="form-group">
+<div class="mb-4">
 
-    <label for="difficulty">Difficulty</label>
+    <label for="difficulty" class="block text-[#66547C] font-medium mb-2">
+        Difficulty
+    </label>
 
-    <select id="difficulty" name="difficulty">
+    <select
+        name="difficulty"
+        id="difficulty"
+        class="w-full px-4 py-2 border border-[#AA87AF] rounded-md bg-white text-[#66547C] focus:outline-none focus:ring-2 focus:ring-[#66547C]"
+    >
+        <option value="">Select Difficulty</option>
 
-        @foreach(['Easy', 'Medium', 'Hard'] as $level)
+        <option value="Beginner" @selected(old('difficulty', $course->difficulty) == 'Beginner')>
+            Beginner
+        </option>
 
-            <option
-                value="{{ $level }}"
-                @selected(old('difficulty', $course->difficulty) === $level)
-            >
-                {{ $level }}
-            </option>
+        <option value="Intermediate" @selected(old('difficulty', $course->difficulty) == 'Intermediate')>
+            Intermediate
+        </option>
 
-        @endforeach
-
+        <option value="Advanced" @selected(old('difficulty', $course->difficulty) == 'Advanced')>
+            Advanced
+        </option>
     </select>
 
     @error('difficulty')
-        <p class="error">{{ $message }}</p>
+        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
     @enderror
 
 </div>
 
-<div class="form-group checkbox">
+<div class="mb-4">
 
     <input type="hidden" name="is_active" value="0">
 
-    <input
-        type="checkbox"
-        id="is_active"
-        name="is_active"
-        value="1"
-        @checked(old('is_active', $course->is_active))
-    >
+    <label class="flex items-center gap-2 text-[#66547C]">
+        <input
+            type="checkbox"
+            name="is_active"
+            value="1"
+            class="accent-[#66547C]"
+            @checked(old('is_active', $course->is_active))
+        >
 
-    <label for="is_active">Active</label>
+        Active Course
+    </label>
+
+    @error('is_active')
+        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+    @enderror
 
 </div>

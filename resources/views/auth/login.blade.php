@@ -1,52 +1,59 @@
 
-<x-layouts.app>
-    <div class="container mt-5">
-        <h2>User Login</h2>
+<x-layouts.app title="Login">
 
-        @if(session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
+    <div class="max-w-md mx-auto">
 
-        @if($errors->any())
-            <div class="alert alert-danger">
-                {{ $errors->first() }}
-            </div>
-        @endif
+        <div class="bg-white border border-[#AA87AF] rounded-lg shadow-sm p-6">
 
-        <form action="{{ route('login.submit') }}" method="POST">
-            @csrf
+            <h1 class="text-2xl font-bold text-[#66547C] mb-6 text-center">
+                User Login
+            </h1>
 
-            <div class="mb-3">
-                <label>Email</label>
-                <input
-                    type="email"
+            @if(session('success'))
+                <div class="bg-[#FBEBDA] text-[#66547C] border border-[#AA87AF] px-4 py-3 rounded-md mb-4">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            @if($errors->any())
+                <div class="bg-red-50 text-red-600 border border-red-200 px-4 py-3 rounded-md mb-4">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+
+            <form action="{{ route('login.submit') }}" method="POST">
+                @csrf
+
+                <x-form-input
                     name="email"
-                    class="form-control"
-                    value="{{ old('email') }}"
-                    required
-                >
-            </div>
+                    label="Email"
+                    type="email"
+                />
 
-            <div class="mb-3">
-                <label>Password</label>
-                <input
-                    type="password"
+                <x-form-input
                     name="password"
-                    class="form-control"
-                    required
-                >
-            </div>
+                    label="Password"
+                    type="password"
+                />
 
-            <button type="submit" class="btn btn-primary">
-                Login
-            </button>
-        </form>
+                <button type="submit"
+                    class="w-full bg-[#66547C] text-[#FBEBDA] px-5 py-2 rounded-md hover:bg-[#92745B] cursor-pointer mt-2">
+                    Login
+                </button>
 
-        <p class="mt-3">
-            Don't have an account?
-            <a href="{{ route('register') }}">Register here</a>
-        </p>
+            </form>
+
+            <p class="text-center text-[#66547C] mt-5">
+                Don't have an account?
+
+                <a href="{{ route('register') }}"
+                   class="text-[#92745B] font-medium hover:underline">
+                    Register
+                </a>
+            </p>
+
+        </div>
+
     </div>
+
 </x-layouts.app>

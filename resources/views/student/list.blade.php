@@ -1,51 +1,66 @@
 
 <x-layouts.app title="Students">
 
-    <h1>Students</h1>
+    <h1 class="text-2xl font-bold text-[#66547C] mb-6">
+        Students
+    </h1>
 
-    <a href="{{ route('students.create') }}" class="btn">
+    <a href="{{ route('students.create') }}"
+       class="inline-block bg-[#66547C] text-[#FBEBDA] px-5 py-2 rounded-md hover:bg-[#92745B] mb-6">
         Create Student
     </a>
 
     {{-- Workshop 5: Student Search --}}
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
+    <div class="mb-6">
+        <label for="student-search"
+            class="block text-[#66547C] font-medium mb-2">
+            Search Students
+        </label>
 
         <input
             type="search"
             id="student-search"
             placeholder="Search by student name..."
+            class="w-full px-4 py-2 border border-[#AA87AF] rounded-md bg-white text-[#66547C] focus:outline-none focus:ring-2 focus:ring-[#66547C]"
         >
     </div>
 
-    <table>
+    <div class="overflow-x-auto bg-white rounded-lg shadow-sm border border-[#AA87AF]">
 
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+        <table class="w-full text-left border-collapse">
 
-        {{-- Student data will be loaded using Fetch API --}}
-        <tbody id="student-results">
-        </tbody>
+            <thead class="bg-[#66547C] text-[#FBEBDA]">
+                <tr>
+                    <th class="px-4 py-3">ID</th>
+                    <th class="px-4 py-3">Name</th>
+                    <th class="px-4 py-3">Email</th>
+                    <th class="px-4 py-3">Phone</th>
+                    <th class="px-4 py-3">Actions</th>
+                </tr>
+            </thead>
 
-    </table>
+            {{-- Student data will be loaded using Fetch API --}}
+            <tbody id="student-results">
+            </tbody>
+
+        </table>
+
+    </div>
 
     {{-- Pagination buttons --}}
-    <div class="pagination">
+    <div class="flex items-center justify-center gap-4 mt-6">
 
-        <button type="button" id="previous-page" disabled>
+        <button type="button" id="previous-page" disabled
+            class="bg-[#AA87AF] text-[#FBEBDA] px-4 py-2 rounded-md hover:bg-[#66547C] disabled:opacity-50 cursor-pointer">
             Previous
         </button>
 
-        <span id="page-info">Page 1 of 1</span>
+        <span id="page-info" class="text-[#66547C] font-medium">
+            Page 1 of 1
+        </span>
 
-        <button type="button" id="next-page" disabled>
+        <button type="button" id="next-page" disabled
+            class="bg-[#AA87AF] text-[#FBEBDA] px-4 py-2 rounded-md hover:bg-[#66547C] disabled:opacity-50 cursor-pointer">
             Next
         </button>
 
@@ -114,7 +129,7 @@
 
                 studentResults.innerHTML = `
                     <tr>
-                        <td colspan="5">
+                        <td colspan="5" class="px-4 py-4 text-center text-red-600">
                             Unable to load students. Please try again.
                         </td>
                     </tr>
@@ -131,7 +146,9 @@
 
                 studentResults.innerHTML = `
                     <tr>
-                        <td colspan="5">No students found.</td>
+                        <td colspan="5" class="px-4 py-4 text-center text-[#66547C]">
+                            No students found.
+                        </td>
                     </tr>
                 `;
 
@@ -159,20 +176,27 @@
             const id = Number(student.id);
 
             return `
-                <tr>
-                    <td>${id}</td>
-                    <td>${escapeHTML(student.name)}</td>
-                    <td>${escapeHTML(student.email)}</td>
-                    <td>${escapeHTML(student.phone)}</td>
+                <tr class="border-b border-[#AA87AF] even:bg-[#FBEBDA] hover:bg-[#AA87AF]/30">
 
-                    <td>
-                        <a href="/students/${id}">View</a>
+                    <td class="px-4 py-3 text-[#66547C]">${id}</td>
+                    <td class="px-4 py-3 text-[#66547C]">${escapeHTML(student.name)}</td>
+                    <td class="px-4 py-3 text-[#66547C]">${escapeHTML(student.email)}</td>
+                    <td class="px-4 py-3 text-[#66547C]">${escapeHTML(student.phone)}</td>
 
-                        <a href="/students/${id}/edit">Edit</a>
+                    <td class="px-4 py-3">
+                        <a href="/students/${id}"
+                           class="inline-block text-[#66547C] font-medium hover:underline mr-2">
+                            View
+                        </a>
+
+                        <a href="/students/${id}/edit"
+                           class="inline-block text-[#92745B] font-medium hover:underline mr-2">
+                            Edit
+                        </a>
 
                         <form action="/students/${id}"
                               method="POST"
-                              class="inline-form"
+                              class="inline-block"
                               onsubmit="return confirm('Are you sure you want to delete this student?')">
 
                             <input type="hidden"
@@ -183,7 +207,8 @@
                                    name="_method"
                                    value="DELETE">
 
-                            <button type="submit" class="btn">
+                            <button type="submit"
+                                class="bg-[#AA87AF] text-[#FBEBDA] px-3 py-1 rounded-md hover:bg-[#66547C] cursor-pointer">
                                 Delete
                             </button>
 

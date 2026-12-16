@@ -1,58 +1,94 @@
 
 <x-layouts.app title="Courses">
 
-    <h1>Courses</h1>
+    <h1 class="text-2xl font-bold text-[#66547C] mb-6">
+        Courses
+    </h1>
 
-    <a href="{{ route('courses.create') }}" class="btn">
+    <a href="{{ route('courses.create') }}"
+       class="inline-block bg-[#66547C] text-white px-5 py-2 rounded-md hover:bg-[#92745B] mb-6">
         Create Course
     </a>
 
     {{-- Workshop 5: Search Courses --}}
-    <div class="form-group">
-        <label for="course-search">Search Courses</label>
+    <div class="mb-6">
+
+        <label for="course-search"
+            class="block text-[#66547C] font-medium mb-2">
+            Search Courses
+        </label>
 
         <input
             type="search"
             id="course-search"
             placeholder="Search by course name..."
+            class="w-full px-4 py-2 border border-[#AA87AF] rounded-md bg-white text-[#66547C] focus:outline-none focus:ring-2 focus:ring-[#66547C]"
         >
+
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Duration</th>
-                <th>Fee</th>
-                <th>Difficulty</th>
-                <th>Active</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <div class="overflow-x-auto bg-white rounded-lg shadow-sm border border-[#AA87AF]">
 
-        <tbody id="course-results">
-            @forelse($courses as $course)
+        <table class="w-full text-left border-collapse">
+
+            <thead class="bg-[#66547C] text-white">
                 <tr>
-                    <td>{{ $course->id }}</td>
-                    <td>{{ $course->name }}</td>
-                    <td>{{ $course->duration }} weeks</td>
-                    <td>{{ number_format($course->fee, 2) }}</td>
-                    <td>{{ $course->difficulty }}</td>
-                    <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
-                    <td>
-                        <a href="{{ route('courses.show', $course) }}">View</a>
-                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
-                        <x-delete-form :action="route('courses.destroy', $course)" />
-                    </td>
+                    <th class="px-4 py-3">ID</th>
+                    <th class="px-4 py-3">Name</th>
+                    <th class="px-4 py-3">Duration</th>
+                    <th class="px-4 py-3">Fee</th>
+                    <th class="px-4 py-3">Difficulty</th>
+                    <th class="px-4 py-3">Active</th>
+                    <th class="px-4 py-3">Actions</th>
                 </tr>
-            @empty
-                <tr>
-                    <td colspan="7">No courses found.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+            </thead>
+
+            <tbody id="course-results">
+
+                @forelse($courses as $course)
+
+                    <tr class="border-b border-[#AA87AF] even:bg-[#FBEBDA] hover:bg-[#AA87AF]/20">
+
+                        <td class="px-4 py-3 text-[#66547C]">{{ $course->id }}</td>
+                        <td class="px-4 py-3 text-[#66547C]">{{ $course->name }}</td>
+                        <td class="px-4 py-3 text-[#66547C]">{{ $course->duration }} weeks</td>
+                        <td class="px-4 py-3 text-[#66547C]">{{ number_format($course->fee, 2) }}</td>
+                        <td class="px-4 py-3 text-[#66547C]">{{ $course->difficulty }}</td>
+                        <td class="px-4 py-3 text-[#66547C]">{{ $course->is_active ? 'Yes' : 'No' }}</td>
+
+                        <td class="px-4 py-3">
+
+                            <a href="{{ route('courses.show', $course) }}"
+                               class="inline-block text-[#66547C] font-medium hover:underline mr-2">
+                                View
+                            </a>
+
+                            <a href="{{ route('courses.edit', $course) }}"
+                               class="inline-block text-[#92745B] font-medium hover:underline mr-2">
+                                Edit
+                            </a>
+
+                            <x-delete-form :action="route('courses.destroy', $course)" />
+
+                        </td>
+
+                    </tr>
+
+                @empty
+
+                    <tr>
+                        <td colspan="7" class="px-4 py-4 text-center text-[#92745B]">
+                            No courses found.
+                        </td>
+                    </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+    </div>
 
     <script>
         const searchInput = document.querySelector('#course-search');
@@ -102,7 +138,9 @@
                 if (courses.length === 0) {
                     courseResults.innerHTML = `
                         <tr>
-                            <td colspan="7">No courses found.</td>
+                            <td colspan="7" class="px-4 py-4 text-center text-[#92745B]">
+                                No courses found.
+                            </td>
                         </tr>
                     `;
                     return;
@@ -124,7 +162,9 @@
 
                 courseResults.innerHTML = `
                     <tr>
-                        <td colspan="7">Unable to load courses. Please try again.</td>
+                        <td colspan="7" class="px-4 py-4 text-center text-red-600">
+                            Unable to load courses. Please try again.
+                        </td>
                     </tr>
                 `;
             }
@@ -144,20 +184,30 @@
             const id = Number(course.id);
 
             return `
-                <tr>
-                    <td>${id}</td>
-                    <td>${escapeHTML(course.name)}</td>
-                    <td>${escapeHTML(course.duration)} weeks</td>
-                    <td>Rs. ${Number(course.fee).toFixed(2)}</td>
-                    <td>${escapeHTML(course.difficulty)}</td>
-                    <td>${course.is_active ? 'Yes' : 'No'}</td>
-                    <td>
-                        <a href="/courses/${id}">View</a>
-                        <a href="/courses/${id}/edit">Edit</a>
+                <tr class="border-b border-[#AA87AF] even:bg-[#FBEBDA] hover:bg-[#AA87AF]/20">
+
+                    <td class="px-4 py-3 text-[#66547C]">${id}</td>
+                    <td class="px-4 py-3 text-[#66547C]">${escapeHTML(course.name)}</td>
+                    <td class="px-4 py-3 text-[#66547C]">${escapeHTML(course.duration)} weeks</td>
+                    <td class="px-4 py-3 text-[#66547C]">Rs. ${Number(course.fee).toFixed(2)}</td>
+                    <td class="px-4 py-3 text-[#66547C]">${escapeHTML(course.difficulty)}</td>
+                    <td class="px-4 py-3 text-[#66547C]">${course.is_active ? 'Yes' : 'No'}</td>
+
+                    <td class="px-4 py-3">
+
+                        <a href="/courses/${id}"
+                           class="inline-block text-[#66547C] font-medium hover:underline mr-2">
+                            View
+                        </a>
+
+                        <a href="/courses/${id}/edit"
+                           class="inline-block text-[#92745B] font-medium hover:underline mr-2">
+                            Edit
+                        </a>
 
                         <form action="/courses/${id}"
                               method="POST"
-                              class="inline-form"
+                              class="inline-block"
                               onsubmit="return confirm('Are you sure you want to delete this record?')">
 
                             <input type="hidden"
@@ -168,10 +218,13 @@
                                    name="_method"
                                    value="DELETE">
 
-                            <button type="submit" class="btn">
+                            <button type="submit"
+                                class="bg-[#AA87AF] text-white px-3 py-1 rounded-md hover:bg-[#66547C] cursor-pointer">
                                 Delete
                             </button>
+
                         </form>
+
                     </td>
                 </tr>
             `;

@@ -1,23 +1,38 @@
+
 <x-layouts.app title="Edit Student">
 
-    <h1>Edit Student</h1>
+    <div class="max-w-3xl mx-auto">
 
-    <form action="{{ route('students.update', $student) }}" method="POST">
+        <h1 class="text-2xl font-bold text-[#66547C] mb-6">
+            Edit Student
+        </h1>
 
-        @csrf
+        <div class="bg-white border border-[#AA87AF] rounded-lg shadow-sm p-6">
 
-        @method('PUT')
+            <form action="{{ route('students.update', $student) }}" method="POST">
+                @csrf
+                @method('PUT')
 
-        <x-students.form :student="$student" />
+                @include('students.form', ['student' => $student])
 
-        <button type="submit" class="btn">
-            Update Student
-        </button>
+                <div class="flex flex-wrap gap-3 mt-6">
 
-        <a href="{{ route('students.show', $student) }}">
-            Cancel
-        </a>
+                    <button type="submit"
+                        class="bg-[#66547C] text-white px-5 py-2 rounded-md hover:bg-[#92745B] cursor-pointer">
+                        Update Student
+                    </button>
 
-    </form>
+                    <a href="{{ route('students.index') }}"
+                        class="bg-[#AA87AF] text-white px-5 py-2 rounded-md hover:bg-[#92745B]">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
 
 </x-layouts.app>

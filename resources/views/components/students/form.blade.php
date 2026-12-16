@@ -1,3 +1,4 @@
+
 @props(['student'])
 
 <x-form-input
